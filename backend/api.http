@@ -1,0 +1,99 @@
+
+@baseUrl = http://localhost:5001/api/tasks
+@taskId = {{createTask.response.body.$.id}}
+
+### 01 - CREATE TASK
+# @name createTask
+POST {{baseUrl}}
+Content-Type: application/json
+
+{
+    "title": "Complete Assignment",
+    "description": "Develop Task Management REST API",
+    "isCompleted": false,
+    "dueDate": "2026-12-30"
+}
+
+### 02 - GET ALL TASKS
+GET {{baseUrl}}
+
+### 03 - GET INDIVIDUAL TASK
+GET {{baseUrl}}/{{taskId}}
+
+### 04 - GET INCOMPLETE TASKS
+GET {{baseUrl}}?completed=false
+
+### 05 - UPDATE TASK
+PATCH {{baseUrl}}/{{taskId}}
+Content-Type: application/json
+
+{
+    "title": "Assignment Completed",
+    "isCompleted": true
+}
+
+### 06 - GET COMPLETED TASKS
+GET {{baseUrl}}?completed=true
+
+### 07 - TEST MISSING TITLE
+POST {{baseUrl}}
+Content-Type: application/json
+
+{
+    "description": "Testing missing title validation"
+}
+
+### 08 - TEST INVALID UPDATE
+PATCH {{baseUrl}}/{{taskId}}
+Content-Type: application/json
+
+{
+    "title": ""
+}
+
+### 09 - DELETE TASK
+DELETE {{baseUrl}}/{{taskId}}
+
+### 10 - GET TASK NOT FOUND
+GET {{baseUrl}}/{{taskId}}
+
+### 11 - UPDATE TASK NOT FOUND
+PATCH {{baseUrl}}/{{taskId}}
+Content-Type: application/json
+
+{
+    "title": "Updated Assignment"
+}
+
+### 12 - TEST DEFAULT VALUES AND TRIMMING
+POST {{baseUrl}}
+Content-Type: application/json
+
+{
+    "title": "   Schema Validation Test   "
+}
+
+### 13 - TEST MAXIMUM TITLE LENGTH
+POST {{baseUrl}}
+Content-Type: application/json
+
+{
+    "title": "This is a deliberately long task title that exceeds the maximum permitted length of one hundred characters for validation testing"
+}
+
+### 14 - TEST INVALID DATE
+POST {{baseUrl}}
+Content-Type: application/json
+
+{
+    "title": "Invalid Date Test",
+    "dueDate": "abc"
+}
+
+### 15 - TEST MALFORMED JSON
+POST {{baseUrl}}
+Content-Type: application/json
+
+{
+    "title": "Malformed JSON Test",
+    "isCompleted": false
